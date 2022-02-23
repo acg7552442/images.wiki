@@ -1,5 +1,3 @@
-Current state of the data model:
-
 ### Account Record Types
 According to the README.md documentation on the main repository, there are five user types (hence, record types):
    1. Hero (Learner)
@@ -64,17 +62,19 @@ Giving Titan control over exams facilitates revisions to exam grouping, sharing,
 ### Optional Field/s that should be required
 Exam Question object has an optional picklist field, Question Type, with no set default value. This field should always have a value.
 
-
 ### Lost fields
 
 1. Exam Question object has a strange Missing Word? Checkbox field, occurring in the Core package. Missing_Word__c seems to be a type of question; therefore, it should be one of the Question Type Picklist  field's options in the Exam Question object. 
 
-Missing Word?(API Name:Missing_Word__c)   Data Type: Checkbox,default false
 
+|Field Label| API Name | Data Type           | 
+|-----------|----------|---------------------| 
+|Missing Word?| Missing_Word__c  Checkbox,default false|
 2. Feedback object has two fields with the same label, occurring in the Core package.
-  
-Fluency(API Name:Fluence__c)	Data Type: Number(1,0),required
-Fluency(API Name:Fluency__c)	Data Type: Number(1,0)	
-
+ 
+|Field Label| API Name | Data Type           | 
+|-----------|----------|---------------------| 
+|Fluency    |Fluence__c| Number(1,0),required|
+|Fluency    |Fluency__c| Number(1,0)	     |
 
 ### Technology picklist field appears in multiple objects 
