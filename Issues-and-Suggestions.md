@@ -8,24 +8,23 @@ According to the README.md documentation on the main repository, there are five 
    4. Management
    5. Employer
 
-Current state: 
+*Current state: 
 Only the Hero record type is declared and used.  Currently, Account has a self-lookup field, Trainer. 
 
-Suggestion: 
+*Suggestion: 
 Add the other record types but prioritize Trainer and Management record types because these accounts create Curricula, as stated in README.md. And, any LMS revolves around curricula. 
 
 ### Curriculum Object
-Current state: 
-* Relation with Titan
-Curriculum object has no parent and has three children: Cohort, Account, and Titan. It has two custom fields, both of which are optional - Name and Technology picklist. Its functionality is only for association with a Cohort or with a grouping of Titans, both via lookup. Curriculum does not control the sequencing of Titans. That sequencing is realized through the **Required Titan** field of Titan.
+*Current state: 
+1. Curriculum object has no parent and has three children: Cohort, Account, and Titan. It has two custom fields, both of which are optional - Name and Technology picklist. Its functionality is only for association with a Cohort or with a grouping of Titans, both via lookup. Curriculum does not control the sequencing of Titans. That sequencing is realized through the **Required Titan** field of Titan.
+2. Curriculum has no relationship with Skill object.
+
 
 *Consequences of Titans sequencing themselves:
 1. There is at most one prerequisite (Titan) per Titan.  A Titan without prerequisites starts off a tree of Titans.
 2. A Curriculum is associated via lookup with a tree of Titans or a disjoint union of Titan trees.
 4. Curricula do not share Titans because of the implicit at most one prerequisite per Titan. If Curriculum A shares Titan 1 with Curriculum B, then both Curricula are superimposed because the prerequisite of Titan 1 in Curriculum A takes over. And this leads back to the root of Curriculum A. 
 
-* Relation with Skill
-None.
 
 *Suggestions for the Curriculum Object:
 1. Curriculum must control the grouping and sequencing of Titans. A junction box between Curriculum and Titan will fix this. The junction represents the Curriculum's mapping from Required Titan to the Requiring Titan, allowing multiple prerequisites per Titan and therefore, sharing Titans between Curricula. A Titan without prerequisites maps to Null.
@@ -56,4 +55,10 @@ skills outside the Curriculum are not taken into account.
 ### Floating Objects
 Job and ?Flow? objects are not related to anything but User and only through system fields. 
 
-   
+### Object with two fields with the same label
+
+### Objects with optional fields that should be required fields  
+
+### Lost field
+
+### Technology picklist field appearing in multiple objects 
