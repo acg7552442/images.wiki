@@ -14,7 +14,7 @@ Add the other record types but prioritize Trainer and Management record types be
 
 ### Curriculum Object
 *Current state: 
-1. Curriculum object has no parent and has three children: Cohort, Account, and Titan. It has two custom fields, both of which are optional - Name and Technology picklist. Its functionality is only for association with a Cohort or with a grouping of Titans, both via lookup. Curriculum does not control the sequencing of Titans. That sequencing is realized through the **Required Titan** field of Titan.
+1. Curriculum object has no parent and has three children: Cohort, Account, and Titan. With only two custom fields, both optional - Name and Technology picklist, it's main functionality is for association with a Cohort or with a grouping of Titans, both via lookup. Curriculum does not control the sequencing of Titans. That sequencing is realized through the **Required Titan** field of Titan.
 2. Curriculum has no relationship with Skill object.
 
 
