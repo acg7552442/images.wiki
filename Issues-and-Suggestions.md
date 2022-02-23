@@ -35,9 +35,8 @@ By giving Curriculum power to define what its skills and content, the junction b
 
 
 ### Titan Object
-Current state: 
-*Relationship with Exam
-The existing relationship is many-to-many. The Data Model agreed to prioritize preserving the logic flow of the code over correcting the relationship.  
+*Current state: 
+The data model had many-to-many relationship between Titan and Exam, with self-relationship. The Data Model team agreed not to change anything and to focus on not breaking the logic of the existing program.   
 
 Titan has a field **First Exam** which assigns the Exam to start off a sequence of exams. The Exam object directs the subsequent sequencing via the Exam field **Next Exam**.
 
