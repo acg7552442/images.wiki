@@ -14,22 +14,22 @@ Add the other record types but prioritize Trainer and Management record types be
 
 ### Curriculum Object
 *Current state: 
-1. Curriculum object has no parent and has three children: Cohort, Account, and Titan. With only two custom fields, both optional - Name and Technology picklist, it's main functionality is for association with a Cohort or with a grouping of Titans, both via lookup. Curriculum does not control the sequencing of Titans. That sequencing is realized through the **Required Titan** field of Titan.
+1. Curriculum object has no parent and has three children: Cohort, Account, and Titan. With only two custom fields, both optional - Name and Technology picklist, its main functionality is for association with a Cohort and with a grouping of Titans, both via lookup. Curriculum does not control the sequencing of Titans. It is realized through the **Required Titan** field of Titan.
 2. Curriculum has no relationship with Skill object.
 
 
 *Consequences of Titans sequencing themselves:
 1. There is at most one prerequisite (Titan) per Titan.  A Titan without prerequisites starts off a tree of Titans.
-2. A Curriculum is associated via lookup with a tree of Titans or a disjoint union of Titan trees.
-4. Curricula do not share Titans because of the implicit at most one prerequisite per Titan. If Curriculum A shares Titan 1 with Curriculum B, then both Curricula are superimposed because the prerequisite of Titan 1 in Curriculum A takes over. And this leads back to the root of Curriculum A. 
+2. A Curriculum is associated via lookup with a Titan tree or a disjoint union of Titan trees.
+3. Curricula cannot share Titans because of 1. If Curriculum A shares Titan 1 with Curriculum B, then both Curricula are superimposed because the prerequisite of Titan 1 in Curriculum A takes over. And this leads back to the root of Curriculum A. 
 
 
 *Suggestions for the Curriculum Object:
-1. Curriculum must control the grouping and sequencing of Titans. Put a junction box between Curriculum and Titan to function as the Curriculum's mapping from Required Titan to the Requiring Titan. This allows multiple prerequisites per Titan and Titan sharing between Curricula. A Titan without prerequisites maps to Null. 
+1. Put a junction box between Curriculum and Titan to function as the Curriculum's mapping from Required Titan to the Requiring Titan. This allows multiple prerequisites per Titan and Titan sharing between Curricula. A Titan without prerequisites maps to Null. 
 
-2. Curriculum must define the set of skills to be developed in the learners. Titans then execute the curriculum based on the skills. So, there must be a junction box between Curriculum and Skill defining the assignment of skills to each Curriculum instance.  There must also be another junction box between Curriculum and Titan that gives the assignment of a subset of the Curriculum's goal skills to the Titan. 
+2. Curriculum must define the set of skills to be developed in the learners. Titans then execute the curriculum based on the skills. Put a junction box between Curriculum and Skill, defining the assignment of a skills set to each Curriculum instance.  Put another junction box between Curriculum and Titan that gives the assignment of a subset of the Curriculum's skills set to the Titan. 
 
-3. Future iterations can also look to junction Curriculum with Project or Titan with Project. Final projects that integrate content and skills from the totality of Titans in the curriculum may be defined in the Curriculum object. Smaller projects may have better association with Titan. These are issues to further analyze. Nonetheless the junction boxes connecting to Project have to exist.
+3. Junction Curriculum with Project or Titan with Project. Final projects that integrate content and skills from the totality of Titans in the associated curriculum may be defined in the Curriculum object. Smaller projects may have better association with Titan. These are issues to further analyze. Nonetheless the junction boxes connecting to Project have to exist.
 
 By giving Curriculum power to define what its skills and content, the junction boxes will facilitate revisions of curricula by curriculum-builders - the trainers and management.  
 
