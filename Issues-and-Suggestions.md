@@ -27,7 +27,7 @@ Add the other record types but prioritize Trainer and Management record types be
 
 
 *Suggestions for the Curriculum Object:
-1. Curriculum must control the grouping and sequencing of Titans. A junction box between Curriculum and Titan will fix this. The junction represents the Curriculum's mapping from Required Titan to the Requiring Titan, allowing multiple prerequisites per Titan and therefore, sharing Titans between Curricula. A Titan without prerequisites maps to Null.
+1. Curriculum must control the grouping and sequencing of Titans. Put a junction box between Curriculum and Titan to function as the Curriculum's mapping from Required Titan to the Requiring Titan. This allows multiple prerequisites per Titan and Titan sharing between Curricula. A Titan without prerequisites maps to Null. 
 
 2. Curriculum must define the set of skills to be developed in the learners. Titans then execute the curriculum based on the skills. So, there must be a junction box between Curriculum and Skill defining the assignment of skills to each Curriculum instance.  There must also be another junction box between Curriculum and Titan that gives the assignment of a subset of the Curriculum's goal skills to the Titan. 
 
@@ -39,26 +39,42 @@ By giving Curriculum power to define what its skills and content, the junction b
 ### Titan Object
 Current state: 
 *Relationship with Exam
-Many-to-many.  Titan has a field **First Exam** which assigns the Exam to start off a sequence of exams. The Exam object directs the subsequent sequencing via Exam field **Next Exam**.
+The existing relationship is many-to-many. The Data Model agreed to prioritize preserving the logic flow of the code over correcting the relationship.  
+
+Titan has a field **First Exam** which assigns the Exam to start off a sequence of exams. The Exam object directs the subsequent sequencing via the Exam field **Next Exam**.
 
 *Consequence of Exams sequencing themselves.
 Titans cannot share exams. 
-If a Titan uses a first exam that is third in another Titan's sequence, then the two sequences are superimposed from the third exam to the end of the sequence because of the **Next Exam** field.  If two Titans use the same first exam, which could very well be a diagnostic exam, then they share exactly the same Exam sequence.
+If a Titan uses a first exam that is third in another Titan's sequence, then the two sequences are superimposed from the third exam to the end of the sequence because of the **Next Exam** field.  If two Titans use the same first exam, which could very well be a diagnostic exam, then they will have same Exam sequence.
 
 *Suggestions for the Titan Object:
 1. Have a junction box between Titan and Exam that represents the Titan's sequencing of exams.  The fields are Titan, Exam, and Rank of Exam in the Sequence. 
+
 2. Have Curriculum define Titan's skills set. This is Suggest #2 in the Curriculum Object section. By doing this, skills-based weighting of exam scores can be directed by Titan. 
 
-By giving Titan control to direct exams, revisions to exam grouping, sharing, and sequencing will be easier. Weighting will be more accurate since since
-skills outside the Curriculum are not taken into account.
+Giving Titan control over exams facilitates revisions to exam grouping, sharing, and sequencing arising from trainor decisions or from curriculum changes.  be easier. Weighting will be more accurate since skills not assigned by Curriculum to Titan are not considered.
+
+3.Because Titan exams assess content and skills learned by Hero, junction Titan with Video/Lecture Notes and junction Skill with Video/Lecture Notes. Titan must control the grouping/sequencing of videos and lecture notes.
 
 ### Floating Objects
-Job and ?Flow? objects are not related to anything but User and only through system fields. 
+1. Job object
+2. ?Flow? objects are not related to anything but User and only through system fields. 
 
-### Object with two fields with the same label
 
-### Objects with optional fields that should be required fields  
+### Optional Field/s that should be required
+Exam Question object has an optional picklist field, Question Type, with no set default value. This field should always have a value.
 
-### Lost field
 
-### Technology picklist field appearing in multiple objects 
+### Lost fields
+
+1. Exam Question object has a strange Missing Word? Checkbox field, occurring in the Core package. Missing_Word__c seems to be a type of question; therefore, it should be one of the Question Type Picklist  field's options in the Exam Question object. 
+
+Missing Word?(API Name:Missing_Word__c)   Data Type: Checkbox,default false
+
+2. Feedback object has two fields with the same label, occurring in the Core package.
+  
+Fluency(API Name:Fluence__c)	Data Type: Number(1,0),required
+Fluency(API Name:Fluency__c)	Data Type: Number(1,0)	
+
+
+### Technology picklist field appears in multiple objects 
