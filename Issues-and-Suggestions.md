@@ -47,7 +47,7 @@ Titans cannot share exams.
 If a Titan uses a first exam that is third in another Titan's sequence, then the two sequences are superimposed from the third exam to the end of the sequence because of the **Next Exam** field.  If two Titans use the same first exam, which could very well be a diagnostic exam, then they will have same Exam sequence.
 
 *Suggestions for the Titan Object:
-1. Have a junction box between Titan and Exam that represents the Titan's sequencing of exams.  The fields are Titan, Exam, and Rank of Exam in the Sequence. 
+1. Have a junction box between Titan and Exam that represents the Titan's sequencing of exams.  The fields are Titan, Exam, and Rank of Exam in the Titan's sequence. 
 
 2. Have Curriculum define Titan's skills set. This is Suggest #2 in the Curriculum Object section. By doing this, skills-based weighting of exam scores can be directed by Titan. 
 
