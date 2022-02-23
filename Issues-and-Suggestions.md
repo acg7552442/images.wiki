@@ -36,9 +36,11 @@ By giving Curriculum power to define what its skills and content, the junction b
 
 ### Titan Object
 *Current state: 
-The data model had many-to-many relationship between Titan and Exam, with self-relationship. The Data Model team agreed not to change anything and to focus on not breaking the logic of the existing program.   
+The data model had many-to-many relationship between Titan and Exam, each with self-lookups. The Data Model team agreed not to change anything and to focus on not breaking the logic of the existing program.   
 
-Titan has a field **First Exam** which assigns the Exam to start off a sequence of exams. The Exam object directs the subsequent sequencing via the Exam field **Next Exam**.
+![Schema Builder Current Titan-Exam Relationships](https://github.com/acg7552442/images/blob/673668b83d612539c921159603ac669e8d5b1f7e/titanExamRelationship.png)
+
+Titan's **First Exam** field starts off a sequence of exams, continued subsequently by Exam's **Next Exam** field until the sequence ends.
 
 *Consequence of Exams sequencing themselves.
 Titans cannot share exams. 
