@@ -12,12 +12,15 @@ Only the Hero record type is declared and used.  Currently, Account has a self-l
 *Suggestion: 
 Add the other record types but prioritize Trainer and Management record types because these accounts create Curricula, as stated in README.md.  curricula. 
 
+
+_**Figure for Curriculum and Titan objects discussed below.**_
+![](https://github.com/acg7552442/images/blob/main/schema%20-%20curric%20skll%20titan%20acct%20cohort.png)
+
+
 ### Curriculum Object
 *Current state: 
 1. Curriculum object has no parent and has three children: Cohort, Account, and Titan. With only two custom fields, both optional - Name and Technology picklist, its main functionality is for association with a Cohort and with a grouping of Titans, both via lookup. Curriculum does not control the sequencing of Titans. It is realized through the **Required Titan** field of Titan.
 2. Curriculum has no relationship with Skill object.
-![curriculum](curriculum object.png)
-
 
 *Consequences of Titans sequencing themselves:
 1. There is at most one prerequisite (Titan) per Titan.  A Titan without prerequisites starts off a tree of Titans.
@@ -39,8 +42,6 @@ By giving Curriculum power to define what its skills and content, the junction b
 *Current state: 
 The data model had many-to-many relationship between Titan and Exam, each with self-lookups. The Data Model team agreed not to change anything and to focus on not breaking the logic of the existing program.   
 
-![Schema Builder Current Titan-Exam Relationships](https://github.com/acg7552442/images/blob/673668b83d612539c921159603ac669e8d5b1f7e/titanExamRelationship.png)
-
 Titan's **First Exam** field starts off a sequence of exams, continued subsequently by Exam's **Next Exam** field until the sequence ends.
 
 *Consequence of Exams sequencing themselves:
@@ -58,25 +59,13 @@ Giving Titan control over Exam facilitates revisions to exam grouping, sharing, 
 
 ### Floating Objects
 1. Job object
-2. ?Flow? objects are not related to anything but User and only through system fields. 
-
+2. Question Flow Helper 
+These objects are not related to anything but the User object and only through system fields. 
 
 ### Optional Field/s that should be required
 Exam Question object has an optional picklist field, Question Type, with no set default value. This field should always have a value.
 
 ### Lost fields
+1. Exam Question object has a strange Missing Word? Checkbox field, occurring in the Core package. Missing_Word__c seems to be a type of question; therefore, it should be one of the options of the Question Type Picklist options in the Exam Question object. 
 
-1. Exam Question object has a strange Missing Word? Checkbox field, occurring in the Core package. Missing_Word__c seems to be a type of question; therefore, it should be one of the Question Type Picklist  field's options in the Exam Question object. 
-
-
-|Field Label| API Name | Data Type           | 
-|-----------|----------|---------------------| 
-|Missing Word?| Missing_Word__c  Checkbox,default false|
 2. Feedback object has two fields with the same label, occurring in the Core package.
- 
-|Field Label| API Name | Data Type           | 
-|-----------|----------|---------------------| 
-|Fluency    |Fluence__c| Number(1,0),required|
-|Fluency    |Fluency__c| Number(1,0)	     |
-
-### Technology picklist field appears in multiple objects 
