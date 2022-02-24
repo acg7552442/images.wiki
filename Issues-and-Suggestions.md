@@ -10,12 +10,13 @@ According to the README.md documentation on the main repository, there are five 
 Only the Hero record type is declared and used.  Currently, Account has a self-lookup field, Trainer. 
 
 *Suggestion: 
-Add the other record types but prioritize Trainer and Management record types because these accounts create Curricula, as stated in README.md. And, any LMS revolves around curricula. 
+Add the other record types but prioritize Trainer and Management record types because these accounts create Curricula, as stated in README.md.  curricula. 
 
 ### Curriculum Object
 *Current state: 
 1. Curriculum object has no parent and has three children: Cohort, Account, and Titan. With only two custom fields, both optional - Name and Technology picklist, its main functionality is for association with a Cohort and with a grouping of Titans, both via lookup. Curriculum does not control the sequencing of Titans. It is realized through the **Required Titan** field of Titan.
 2. Curriculum has no relationship with Skill object.
+![curriculum](curriculum object.png)
 
 
 *Consequences of Titans sequencing themselves:
@@ -42,18 +43,18 @@ The data model had many-to-many relationship between Titan and Exam, each with s
 
 Titan's **First Exam** field starts off a sequence of exams, continued subsequently by Exam's **Next Exam** field until the sequence ends.
 
-*Consequence of Exams sequencing themselves.
-Titans cannot share exams. 
-If a Titan uses a first exam that is third in another Titan's sequence, then the two sequences are superimposed from the third exam to the end of the sequence because of the **Next Exam** field.  If two Titans use the same first exam, which could very well be a diagnostic exam, then they will have same Exam sequence.
+*Consequence of Exams sequencing themselves:
+1. The actual sequence is determined by the first exam.  If two Titans use the same first exam, as in reusing a diagnostic exam, then both will share the entire sequence.
+2. Titans cannot share exams. If a Titan uses a first exam that is third in another Titan's sequence, then the two sequences are superimposed from the third exam to the end of the sequence because of the **Next Exam** field.  
 
 *Suggestions for the Titan Object:
-1. Have a junction box between Titan and Exam that represents the Titan's sequencing of exams.  The fields are Titan, Exam, and Rank of Exam in the Titan's sequence. 
+1. Place a junction box between Titan and Exam that represents the Titan's sequencing of exams.  The fields are Titan, Exam, and Rank of Exam in the Titan's sequence. 
 
-2. Have Curriculum define Titan's skills set. This is Suggest #2 in the Curriculum Object section. By doing this, skills-based weighting of exam scores can be directed by Titan. 
+2. Have Curriculum define the Titan's skills set. This is Suggestion #2 in the Curriculum Object section above. By doing this, skills-based weighting of exam scores can be directed by Titan. 
 
-Giving Titan control over exams facilitates revisions to exam grouping, sharing, and sequencing arising from trainor decisions or from curriculum changes.  be easier. Weighting will be more accurate since skills not assigned by Curriculum to Titan are not considered.
+Giving Titan control over Exam facilitates revisions to exam grouping, sharing, and sequencing arising from trainer decisions or from curriculum changes.   Weighting exam scores by skills will be within the assigned skills assigned by Curriculum to Titan.
 
-3.Because Titan exams assess content and skills learned by Hero, junction Titan with Video/Lecture Notes and junction Skill with Video/Lecture Notes. Titan must control the grouping/sequencing of videos and lecture notes.
+3.Because Titan exams assess content and skills learned by Hero, junction Titan with Video/Lecture Notes and junction Skill with Video/Lecture Notes. Titan must control the grouping/sequencing of videos and lecture notes. Again, this can be done with a junction box.
 
 ### Floating Objects
 1. Job object
