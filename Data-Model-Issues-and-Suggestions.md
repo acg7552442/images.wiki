@@ -36,7 +36,7 @@ _**Figure for Curriculum and Titan objects discussed below.**_
 
 3. Junction Curriculum with Project or Titan with Project. Final projects that integrate content and skills from the totality of Titans in the associated curriculum may be defined in the Curriculum object. Smaller projects may have better association with Titan. These are issues to further analyze. Nonetheless the junction boxes connecting to Project have to exist.
 
-By giving Curriculum power to define what its skills and content, the junction boxes will facilitate revisions of curricula by curriculum-builders - the trainers and management.  
+By letting Curriculum explicitly define what its skills and content are, the junction boxes will facilitate revisions of curricula by curriculum-builders - the trainers and management.  
 
 
 ### Titan Object
