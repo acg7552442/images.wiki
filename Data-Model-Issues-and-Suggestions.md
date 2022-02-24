@@ -27,6 +27,7 @@ _**Figure for Curriculum and Titan objects discussed below.**_
 2. A Curriculum is associated via lookup with a Titan tree or a disjoint union of Titan trees.
 3. Curricula cannot share Titans because of 1. If Curriculum A shares Titan 1 with Curriculum B, then both Curricula are superimposed because the prerequisite of Titan 1 in Curriculum A takes over. And this leads back to the root of Curriculum A. 
 
+![](https://github.com/acg7552442/images/blob/main/titan%20trees.png)
 
 *Suggestions for the Curriculum Object:
 1. Put a junction box between Curriculum and Titan to function as the Curriculum's mapping from Required Titan to the Requiring Titan. This allows multiple prerequisites per Titan and Titan sharing between Curricula. A Titan without prerequisites maps to Null. 
@@ -47,6 +48,7 @@ Titan's **First Exam** field starts off a sequence of exams, continued subsequen
 *Consequence of Exams sequencing themselves:
 1. The actual sequence is determined by the first exam.  If two Titans use the same first exam, as in reusing a diagnostic exam, then both will share the entire sequence.
 2. Titans cannot share exams. If a Titan uses a first exam that is third in another Titan's sequence, then the two sequences are superimposed from the third exam to the end of the sequence because of the **Next Exam** field.  
+![](https://github.com/acg7552442/images/blob/main/exam%20sequence.png)
 
 *Suggestions for the Titan Object:
 1. Place a junction box between Titan and Exam that represents the Titan's sequencing of exams.  The fields are Titan, Exam, and Rank of Exam in the Titan's sequence. 
@@ -58,9 +60,10 @@ Giving Titan control over Exam facilitates revisions to exam grouping, sharing, 
 3.Because Titan exams assess content and skills learned by Hero, junction Titan with Video/Lecture Notes and junction Skill with Video/Lecture Notes. Titan must control the grouping/sequencing of videos and lecture notes. Again, this can be done with a junction box.
 
 ### Floating Objects
-1. Job object
-2. Question Flow Helper 
 These objects are not related to anything but the User object and only through system fields. 
+1. Job object
+1. Question Flow Helper object
+
 
 ### Optional Field/s that should be required
 Exam Question object has an optional picklist field, Question Type, with no set default value. This field should always have a value.
